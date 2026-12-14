@@ -1,11 +1,22 @@
-// SecureAuth frontend — connected to the deployed C++ Crow API.
+// SecureAuth frontend — C++ Crow API bilan ulangan.
 const API_BASE = "https://secureauth-api-7mf7.onrender.com";
 
 const tabs = [...document.querySelectorAll('[data-tab]')];
 const forms = [...document.querySelectorAll('.form')];
 const notice = document.getElementById('notice');
+const successView = document.getElementById('success-view');
+const successTitle = document.getElementById('success-title');
+const successKicker = document.getElementById('success-kicker');
+const successMessage = document.getElementById('success-message');
+const successIcon = document.getElementById('success-icon');
+const successBack = document.getElementById('success-back');
+const tabBar = document.querySelector('.tabs');
+const panelHead = document.querySelector('.panel-head');
 
 function showTab(name) {
+  successView.hidden = true;
+  tabBar.hidden = false;
+  panelHead.hidden = false;
   forms.forEach(form => form.classList.toggle('active', form.id === name));
   document.querySelectorAll('.tab').forEach(tab => {
     const active = tab.dataset.tab === name;
@@ -16,6 +27,44 @@ function showTab(name) {
   notice.className = 'notice';
 }
 
+function showSuccess(kind, username = '') {
+  forms.forEach(form => form.classList.remove('active'));
+  tabBar.hidden = true;
+  panelHead.hidden = true;
+  notice.textContent = '';
+  notice.className = 'notice';
+  successView.hidden = false;
+  successIcon.textContent = '✓';
+
+  const messages = {
+    register: {
+      kicker: 'RO‘YXATDAN O‘TISH YAKUNLANDI',
+      title: 'Tabriklaymiz!',
+      message: `Hisobingiz muvaffaqiyatli yaratildi${username ? `, ${username}` : ''}. Endi yangi hisobingiz bilan tizimga kirishingiz mumkin.`,
+      button: 'Kirish sahifasiga o‘tish'
+    },
+    login: {
+      kicker: 'KIRISH MUVAFFAQIYATLI',
+      title: 'Xush kelibsiz!',
+      message: `Siz tizimga muvaffaqiyatli kirdingiz${username ? `, ${username}` : ''}. SecureAuth’dan foydalanishingiz mumkin.`,
+      button: 'Kirish oynasiga qaytish'
+    },
+    reset: {
+      kicker: 'PAROL YANGILANDI',
+      title: 'Hammasi tayyor!',
+      message: 'Parolingiz muvaffaqiyatli yangilandi. Endi yangi parolingiz bilan tizimga kirishingiz mumkin.',
+      button: 'Kirish sahifasiga qaytish'
+    }
+  };
+
+  const content = messages[kind];
+  successKicker.textContent = content.kicker;
+  successTitle.textContent = content.title;
+  successMessage.textContent = content.message;
+  successBack.textContent = content.button;
+}
+
+successBack.addEventListener('click', () => showTab('login'));
 tabs.forEach(tab => tab.addEventListener('click', () => showTab(tab.dataset.tab)));
 
 async function send(path, data) {
@@ -40,8 +89,6 @@ async function send(path, data) {
 
 function bind(formId, path, fields) {
   const form = document.getElementById(formId);
-  if (!form) return;
-
   form.addEventListener('submit', async event => {
     event.preventDefault();
     const button = form.querySelector('.submit');
@@ -54,11 +101,10 @@ function bind(formId, path, fields) {
     fields.forEach(field => data[field] = formData.get(field));
 
     try {
-      const result = await send(path, data);
-      notice.textContent = result.message || 'Amal muvaffaqiyatli bajarildi.';
-      notice.className = 'notice';
+      await send(path, data);
+      const username = data.username || '';
       form.reset();
-      if (formId !== 'login') showTab('login');
+      showSuccess(formId, username);
     } catch (error) {
       notice.textContent = error.message;
       notice.className = 'notice error';
