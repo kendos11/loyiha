@@ -1,63 +1,38 @@
 <!doctype html>
-<html lang="uz">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a1020"><meta name="description" content="SecureAuth — xavfsiz hisobga kirish va ro‘yxatdan o‘tish.">
-  <title>SecureAuth — Hisobingizga kiring</title>
-  <link rel="stylesheet" href="./style.css">
-</head>
-<body>
-  <main class="shell">
-    <section class="brand">
-      <div class="brand-top"><div class="mark">S</div><span>SECURE<span class="brand-accent">AUTH</span></span></div>
-      <div class="brand-copy">
-        <p class="eyebrow">SODDA. XAVFSIZ. ISHONCHLI.</p>
-        <h1>Raqamli<br>hayotingizga<br><span>xavfsiz kirish.</span></h1>
-        <p class="sub">Hisobingizni boshqaring, ma’lumotlaringizni himoya qiling va SecureAuth bilan davom eting.</p>
-      </div>
-      <div class="brand-bottom"><span class="pulse"></span> Xavfsiz autentifikatsiya platformasi</div>
-      <div class="orb orb-one"></div><div class="orb orb-two"></div>
-    </section>
-    <section class="panel">
-      <div class="panel-head"><div class="mini-mark">S</div><span>SECUREAUTH</span><span class="secure-label"><i></i> Himoyalangan kirish</span></div>
-      <div class="tabs" role="tablist" aria-label="Hisob amallari">
-        <button class="tab active" type="button" data-tab="login" role="tab" aria-selected="true">Kirish</button>
-        <button class="tab" type="button" data-tab="register" role="tab" aria-selected="false">Ro‘yxatdan o‘tish</button>
-      </div>
-      <form id="login" class="form active">
-        <p class="form-kicker">QAYTA XUSH KELIBSIZ</p><h2>Hisobingizga kiring</h2><p class="hint">Davom etish uchun login va parolingizni kiriting.</p>
-        <label>Foydalanuvchi nomi<input name="username" required maxlength="50" autocomplete="username" placeholder="Masalan, murod123"></label>
-        <label class="password-label">Parol<input name="password" type="password" required autocomplete="current-password" placeholder="Parolingizni kiriting"></label>
-        <div class="form-row"><label class="remember"><input type="checkbox" name="remember"> <span>Meni eslab qol</span></label><button class="text-link forgot-link" type="button" data-tab="reset">Parolni unutdingizmi?</button></div>
-        <button class="submit" type="submit">Kirish <span>→</span></button>
-        <p class="switch-line">Hisobingiz yo‘qmi? <button class="text-link" type="button" data-tab="register">Ro‘yxatdan o‘ting</button></p>
-      </form>
-      <form id="register" class="form">
-        <p class="form-kicker">YANGI HISOB</p><h2>Hisob yarating</h2><p class="hint">Bir necha qadamda SecureAuth’ga qo‘shiling.</p>
-        <label>Foydalanuvchi nomi<input name="username" required maxlength="50" autocomplete="username" placeholder="Username tanlang"></label>
-        <label>Parol<input name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="Kamida 8 ta belgi"></label>
-        <label>Maxfiy kod<input name="secret_code" type="password" required minlength="6" placeholder="Parolni tiklash uchun kod"></label>
-        <button class="submit" type="submit">Ro‘yxatdan o‘tish <span>→</span></button>
-        <p class="switch-line">Hisobingiz bormi? <button class="text-link" type="button" data-tab="login">Kirish</button></p>
-      </form>
-      <form id="reset" class="form">
-        <p class="form-kicker">HISOBNI TIKLASH</p><h2>Yangi parol o‘rnating</h2><p class="hint">Username va ro‘yxatdan o‘tishda yaratgan maxfiy kodingizni kiriting.</p>
-        <label>Foydalanuvchi nomi<input name="username" required maxlength="50" autocomplete="username" placeholder="Username"></label>
-        <label>Maxfiy kod<input name="secret_code" type="password" required placeholder="Maxfiy kodingiz"></label>
-        <label>Yangi parol<input name="new_password" type="password" required minlength="8" autocomplete="new-password" placeholder="Kamida 8 ta belgi"></label>
-        <button class="submit" type="submit">Parolni yangilash <span>→</span></button>
-        <p class="switch-line"><button class="text-link" type="button" data-tab="login">← Kirish sahifasiga qaytish</button></p>
-      </form>
-      <section id="success-view" class="success-view" aria-live="polite" hidden>
-        <div class="success-icon" id="success-icon">✓</div>
-        <p class="form-kicker" id="success-kicker">MUVAFFAQIYATLI</p>
-        <h2 id="success-title">Amal bajarildi!</h2>
-        <p class="success-message" id="success-message">So‘rovingiz muvaffaqiyatli bajarildi.</p>
-        <button id="success-back" class="submit success-back" type="button">Kirish sahifasiga qaytish <span>→</span></button>
-      </section>
-      <div id="notice" class="notice" role="status" aria-live="polite"></div>
-      <footer><span>© 2026 SecureAuth</span><span> C++ · Crow · PostgreSQL</span></footer>
-    </section>
-  </main>
-  <script src="./app.js"></script>
-</body></html>
+<html lang="uz"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b16"><title>Hisobingizga kiring</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css"></head><body>
+<div class="ambient a"></div><div class="ambient b"></div><div class="grid"></div>
+<div class="geometry" aria-hidden="true"><i class="poly p1"></i><i class="poly p2"></i><i class="poly p3"></i><i class="poly p4"></i><i class="poly p5"></i><i class="orbit o1"></i><i class="orbit o2"></i></div>
+<main class="stage"><section class="card">
+<header><div class="symbol"><i></i><i></i><i></i></div><div><b>SECURE ACCESS</b><small>Shaxsiy hisobingiz</small></div><span class="connection"><i></i> Himoyalangan aloqa</span></header>
+<section class="auth">
+<div class="intro"><p class="eyebrow" id="form-kicker">XUSH KELIBSIZ</p><h1 id="form-title">Hisobingizga kiring</h1><p id="form-description">Davom etish uchun login va parolingizni kiriting.</p></div>
+<div class="tabs" role="tablist"><button class="tab active" data-tab="login" type="button">Kirish</button><button class="tab" data-tab="register" type="button">Ro‘yxatdan o‘tish</button></div>
+<form id="login" class="form active">
+<label>Foydalanuvchi nomi<input name="username" required maxlength="50" autocomplete="username" placeholder="Username"></label>
+<label class="password-label">Parol<input name="password" type="password" required autocomplete="current-password" placeholder="Parolingiz"></label>
+<div class="form-row"><label class="remember"><input type="checkbox" name="remember"> Meni eslab qol</label><button class="link" type="button" data-tab="reset">Parolni unutdingizmi?</button></div>
+<button class="submit" type="submit"><span>Kirish</span><b>↗</b></button><p class="switch">Hisobingiz yo‘qmi? <button class="link" type="button" data-tab="register">Ro‘yxatdan o‘ting</button></p>
+</form>
+<form id="register" class="form">
+<label>Foydalanuvchi nomi<input name="username" required maxlength="50" autocomplete="username" placeholder="Username tanlang"></label>
+<label class="password-label">Parol<input name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="Kamida 8 ta belgi"></label>
+<label class="password-label">Maxfiy kod<input name="secret_code" type="password" required minlength="6" placeholder="Parolni tiklash uchun kod"></label>
+<button class="submit" type="submit"><span>Hisob yaratish</span><b>↗</b></button><p class="switch">Hisobingiz bormi? <button class="link" type="button" data-tab="login">Kirish</button></p>
+</form>
+<form id="reset" class="form">
+<label>Foydalanuvchi nomi<input name="username" required maxlength="50" autocomplete="username" placeholder="Username"></label>
+<label class="password-label">Maxfiy kod<input name="secret_code" type="password" required placeholder="Maxfiy kodingiz"></label>
+<label class="password-label">Yangi parol<input name="new_password" type="password" required minlength="8" autocomplete="new-password" placeholder="Kamida 8 ta belgi"></label>
+<button class="submit" type="submit"><span>Parolni yangilash</span><b>↗</b></button><p class="switch"><button class="link" type="button" data-tab="login">← Kirishga qaytish</button></p>
+</form>
+<section id="success-view" class="success" hidden><div class="check">✓</div><p class="eyebrow" id="success-kicker"></p><h2 id="success-title"></h2><p id="success-message"></p><button id="success-back" class="submit" type="button"><span>Kirish sahifasiga qaytish</span><b>↗</b></button></section>
+<div id="notice" class="notice" role="status" aria-live="polite"></div></section>
+<div class="mascot-area"><div class="mascot-caption"><i></i><span id="mascot-status">Men shu yerdaman!</span></div>
+<div class="robot" id="robot"><div class="aura"></div><div class="antenna"><i></i></div><div class="head"><div class="ear left"></div><div class="ear right"></div><div class="face"><i class="eye left"><b></b></i><i class="eye right"><b></b></i><i class="cheek left"></i><i class="cheek right"></i><i class="mouth"></i><i class="lid left"></i><i class="lid right"></i></div><i class="hand left"></i><i class="hand right"></i></div><div class="neck"></div><div class="body"><i></i></div><div class="shadow"></div></div></div>
+<footer><span>Maxfiylik birinchi o‘rinda</span><span>● Shifrlangan ulanish</span></footer></section><p class="outside">Xavfsiz kirish. Oddiy tajriba.</p></main>
+<script src="./app.js"></script></body></html>
