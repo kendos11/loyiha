@@ -1,12 +1,23 @@
 <!doctype html>
-<html lang="uz"><head>
+<html lang="uz">
+<head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#070b16"><title>Hisobingizga kiring</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./style.css"></head><body>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
 <div class="ambient a"></div><div class="ambient b"></div><div class="grid"></div>
-<div class="geometry" aria-hidden="true"><i class="poly p1"></i><i class="poly p2"></i><i class="poly p3"></i><i class="poly p4"></i><i class="poly p5"></i><i class="orbit o1"></i><i class="orbit o2"></i></div>
+<div class="geometry" aria-hidden="true">
+  <i class="poly p1"></i><i class="poly p2"></i><i class="poly p3"></i><i class="poly p4"></i><i class="poly p5"></i>
+  <i class="poly p6"></i><i class="poly p7"></i><i class="poly p8"></i><i class="poly p9"></i><i class="poly p10"></i>
+  <i class="poly p11"></i><i class="poly p12"></i><i class="poly p13"></i><i class="poly p14"></i><i class="poly p15"></i>
+  <i class="poly p16"></i><i class="poly p17"></i><i class="poly p18"></i><i class="poly p19"></i><i class="poly p20"></i>
+  <i class="poly p21"></i><i class="poly p22"></i><i class="poly p23"></i><i class="poly p24"></i><i class="poly p25"></i>
+  <i class="poly p26"></i><i class="poly p27"></i><i class="poly p28"></i><i class="poly p29"></i><i class="poly p30"></i>
+  <i class="orbit o1"></i><i class="orbit o2"></i>
+</div>
 <main class="stage"><section class="card">
 <header><div class="symbol"><i></i><i></i><i></i></div><div><b>SECURE ACCESS</b><small>Shaxsiy hisobingiz</small></div><span class="connection"><i></i> Himoyalangan aloqa</span></header>
 <section class="auth">
@@ -31,8 +42,28 @@
 <button class="submit" type="submit"><span>Parolni yangilash</span><b>↗</b></button><p class="switch"><button class="link" type="button" data-tab="login">← Kirishga qaytish</button></p>
 </form>
 <section id="success-view" class="success" hidden><div class="check">✓</div><p class="eyebrow" id="success-kicker"></p><h2 id="success-title"></h2><p id="success-message"></p><button id="success-back" class="submit" type="button"><span>Kirish sahifasiga qaytish</span><b>↗</b></button></section>
-<div id="notice" class="notice" role="status" aria-live="polite"></div></section>
-<div class="mascot-area"><div class="mascot-caption"><i></i><span id="mascot-status">Men shu yerdaman!</span></div>
-<div class="robot" id="robot"><div class="aura"></div><div class="antenna"><i></i></div><div class="head"><div class="ear left"></div><div class="ear right"></div><div class="face"><i class="eye left"><b></b></i><i class="eye right"><b></b></i><i class="cheek left"></i><i class="cheek right"></i><i class="mouth"></i><i class="lid left"></i><i class="lid right"></i></div><i class="hand left"></i><i class="hand right"></i></div><div class="neck"></div><div class="body"><i></i></div><div class="shadow"></div></div></div>
-<footer><span>Maxfiylik birinchi o‘rinda</span><span>● Shifrlangan ulanish</span></footer></section><p class="outside">Xavfsiz kirish. Oddiy tajriba.</p></main>
-<script src="./app.js"></script></body></html>
+<div id="notice" class="notice" role="status" aria-live="polite"></div>
+</section>
+<div class="mascot-area" id="mascot-area">
+  <div class="mascot-caption"><i></i><span id="mascot-status">Men shu yerdaman! Birga sayr qilamizmi?</span></div>
+  <div class="robot is-playing" id="robot">
+    <div class="aura"></div><div class="antenna"><i></i></div>
+    <div class="head"><div class="ear left"></div><div class="ear right"></div><div class="face">
+      <i class="eye left"><b></b></i><i class="eye right"><b></b></i><i class="cheek left"></i><i class="cheek right"></i><i class="mouth"></i><i class="lid left"></i><i class="lid right"></i>
+    </div><i class="hand left"></i><i class="hand right"></i></div>
+    <div class="neck"></div><div class="body"><i></i></div>
+    <div class="legs"><i class="leg left"></i><i class="leg right"></i></div><div class="shadow"></div>
+  </div>
+  <button class="bike-control" id="bike-control" type="button" aria-label="Velosipedga minish yoki tushish">
+    <svg viewBox="0 0 120 62" aria-hidden="true">
+      <circle class="wheel" cx="22" cy="42" r="16"/><circle class="wheel" cx="94" cy="42" r="16"/>
+      <path class="frame" d="M22 42 L43 18 L63 42 L22 42 M43 18 L76 18 L94 42 L63 42 L76 18"/>
+      <path class="detail" d="M36 15 L49 15 M72 15 L82 15 M43 18 L38 9 M76 18 L83 10"/>
+      <circle cx="63" cy="42" r="4" fill="#8bd5ff"/>
+    </svg><span id="bike-label">Velosipedga min</span>
+  </button>
+</div>
+<footer><span>Maxfiylik birinchi o‘rinda</span><span>● Shifrlangan ulanish</span></footer>
+</section><p class="outside">Xavfsiz kirish. Oddiy tajriba.</p></main>
+<script src="./app.js"></script>
+</body></html>
