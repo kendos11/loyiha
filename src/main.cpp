@@ -14,11 +14,16 @@
 static const std::string FRONTEND_ORIGIN =
     "https://kendos11.github.io";
 
-static std::string env(const char* key, const char* fallback = "") {
+// Environment variables
+static std::string env(
+    const char* key,
+    const char* fallback = ""
+) {
     const char* value = std::getenv(key);
     return value ? value : fallback;
 }
 
+// Read file
 static std::string read_file(const std::string& path) {
     std::ifstream file(path, std::ios::binary);
 
@@ -32,30 +37,57 @@ static std::string read_file(const std::string& path) {
     };
 }
 
-// CORS headerlari
-static void add_cors_headers(crow::response& response) {
-    response.set_header(
+// Add CORS headers
+static void add_cors_headers(crow::response& res) {
+    res.set_header(
         "Access-Control-Allow-Origin",
         FRONTEND_ORIGIN
     );
 
-    response.set_header(
+    res.set_header(
         "Access-Control-Allow-Methods",
         "GET, POST, OPTIONS"
     );
 
-    response.set_header(
+    res.set_header(
         "Access-Control-Allow-Headers",
         "Content-Type"
     );
 
-    response.set_header(
+    res.set_header(
         "Access-Control-Max-Age",
         "86400"
     );
+
+    res.set_header("Vary", "Origin");
 }
 
-// JSON javob
+// CORS middleware
+struct CorsMiddleware {
+    struct context {};
+
+    void before_handle(
+        crow::request& req,
+        crow::response& res,
+        context& ctx
+    ) {
+        if (req.method == crow::HTTPMethod::OPTIONS) {
+            add_cors_headers(res);
+            res.code = 204;
+            res.end();
+        }
+    }
+
+    void after_handle(
+        crow::request& req,
+        crow::response& res,
+        context& ctx
+    ) {
+        add_cors_headers(res);
+    }
+};
+
+// JSON response
 static crow::response json_response(
     int status,
     bool success,
@@ -66,27 +98,21 @@ static crow::response json_response(
     body["success"] = success;
     body["message"] = message;
 
-    crow::response response(status, body.dump());
+    crow::response res(status, body.dump());
 
-    response.set_header(
+    res.set_header(
         "Content-Type",
         "application/json; charset=utf-8"
     );
 
-    add_cors_headers(response);
+    add_cors_headers(res);
 
-    return response;
-}
-
-// OPTIONS preflight
-static crow::response cors_preflight() {
-    crow::response response(204);
-    add_cors_headers(response);
-    return response;
+    return res;
 }
 
 int main() {
     try {
+        // Database connection
         const std::string dburl = env("DATABASE_URL");
 
         if (dburl.empty()) {
@@ -98,9 +124,10 @@ int main() {
         Database db(dburl);
         AuthService auth(db);
 
-        crow::SimpleApp app;
+        // Crow application with CORS middleware
+        crow::App<CorsMiddleware> app;
 
-        // Frontend sahifasi
+        // Frontend HTML
         CROW_ROUTE(app, "/")
         .methods(crow::HTTPMethod::GET)
         ([] {
@@ -113,14 +140,14 @@ int main() {
                 );
             }
 
-            crow::response response(content);
+            crow::response res(content);
 
-            response.set_header(
+            res.set_header(
                 "Content-Type",
                 "text/html; charset=utf-8"
             );
 
-            return response;
+            return res;
         });
 
         // CSS
@@ -129,14 +156,14 @@ int main() {
         ([] {
             auto content = read_file("frontend/style.css");
 
-            crow::response response(content);
+            crow::response res(content);
 
-            response.set_header(
+            res.set_header(
                 "Content-Type",
                 "text/css; charset=utf-8"
             );
 
-            return response;
+            return res;
         });
 
         // JavaScript
@@ -145,14 +172,14 @@ int main() {
         ([] {
             auto content = read_file("frontend/app.js");
 
-            crow::response response(content);
+            crow::response res(content);
 
-            response.set_header(
+            res.set_header(
                 "Content-Type",
                 "application/javascript; charset=utf-8"
             );
 
-            return response;
+            return res;
         });
 
         // Health check
@@ -166,42 +193,18 @@ int main() {
             );
         });
 
-        // OPTIONS routes
-        CROW_ROUTE(app, "/api/health")
-        .methods(crow::HTTPMethod::OPTIONS)
-        ([] {
-            return cors_preflight();
-        });
-
-        CROW_ROUTE(app, "/api/register")
-        .methods(crow::HTTPMethod::OPTIONS)
-        ([] {
-            return cors_preflight();
-        });
-
-        CROW_ROUTE(app, "/api/login")
-        .methods(crow::HTTPMethod::OPTIONS)
-        ([] {
-            return cors_preflight();
-        });
-
-        CROW_ROUTE(app, "/api/password/reset")
-        .methods(crow::HTTPMethod::OPTIONS)
-        ([] {
-            return cors_preflight();
-        });
-
-        // Registration
+        // REGISTER
         CROW_ROUTE(app, "/api/register")
         .methods(crow::HTTPMethod::POST)
-        ([&auth](const crow::request& request) {
-            auto body = crow::json::load(request.body);
+        ([&auth](const crow::request& req) {
+            auto body = crow::json::load(req.body);
 
-            if (!body ||
+            if (
+                !body ||
                 !body.has("username") ||
                 !body.has("password") ||
-                !body.has("secret_code")) {
-
+                !body.has("secret_code")
+            ) {
                 return json_response(
                     400,
                     false,
@@ -225,16 +228,17 @@ int main() {
             );
         });
 
-        // Login
+        // LOGIN
         CROW_ROUTE(app, "/api/login")
         .methods(crow::HTTPMethod::POST)
-        ([&auth](const crow::request& request) {
-            auto body = crow::json::load(request.body);
+        ([&auth](const crow::request& req) {
+            auto body = crow::json::load(req.body);
 
-            if (!body ||
+            if (
+                !body ||
                 !body.has("username") ||
-                !body.has("password")) {
-
+                !body.has("password")
+            ) {
                 return json_response(
                     400,
                     false,
@@ -257,17 +261,18 @@ int main() {
             );
         });
 
-        // Password reset
+        // PASSWORD RESET
         CROW_ROUTE(app, "/api/password/reset")
         .methods(crow::HTTPMethod::POST)
-        ([&auth](const crow::request& request) {
-            auto body = crow::json::load(request.body);
+        ([&auth](const crow::request& req) {
+            auto body = crow::json::load(req.body);
 
-            if (!body ||
+            if (
+                !body ||
                 !body.has("username") ||
                 !body.has("secret_code") ||
-                !body.has("new_password")) {
-
+                !body.has("new_password")
+            ) {
                 return json_response(
                     400,
                     false,
@@ -291,7 +296,7 @@ int main() {
             );
         });
 
-        // Serverni ishga tushirish
+        // Start server
         const int port = std::stoi(
             env("PORT", "10000")
         );
@@ -300,7 +305,6 @@ int main() {
            .bindaddr("0.0.0.0")
            .multithreaded()
            .run();
-
     }
     catch (const std::exception& error) {
         std::cerr
